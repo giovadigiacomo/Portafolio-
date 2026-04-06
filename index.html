@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giovanna Di Giacomo — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #E8A0B4;
+    --rose-deep: #C9667F;
+    --rose-pale: #F7DDE8;
+    --rose-blush: #FCF0F4;
+    --grey-dark: #2A2A2A;
+    --grey-mid: #6B6B6B;
+    --grey-light: #D0D0D0;
+    --grey-bg: #F2F2F2;
+    --white: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--grey-dark); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 48px;
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rose-pale);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-style: italic; color: var(--rose-deep); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-mid); transition: color 0.25s; }
+  .nav-links a:hover { color: var(--rose-deep); }
+
+  .hero {
+    min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 100px 48px 60px;
+    background: linear-gradient(135deg, var(--rose-blush) 0%, var(--white) 60%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, var(--rose-pale) 0%, transparent 70%); opacity: 0.6; }
+  .hero::after { content: ''; position: absolute; bottom: -100px; left: 200px; width: 350px; height: 350px; border-radius: 50%; background: radial-gradient(circle, var(--rose) 0%, transparent 70%); opacity: 0.15; }
+  .hero-text { z-index: 1; }
+  .hero-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose-deep); margin-bottom: 20px; }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5.5rem); font-weight: 900; line-height: 1.0; color: var(--grey-dark); margin-bottom: 12px; }
+  .hero-name span { color: var(--rose-deep); font-style: italic; }
+  .hero-title { font-size: 1.05rem; font-weight: 300; color: var(--grey-mid); margin-bottom: 28px; line-height: 1.6; max-width: 420px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+  .tag { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; background: var(--rose-pale); color: var(--rose-deep); border: 1px solid var(--rose); }
+  .hero-cta { display: inline-block; padding: 14px 32px; background: var(--rose-deep); color: var(--white); text-decoration: none; border-radius: 999px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; transition: transform 0.25s, box-shadow 0.25s; box-shadow: 0 4px 20px rgba(201,102,127,0.35); }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,102,127,0.45); }
+  .hero-visual { display: flex; justify-content: center; align-items: center; z-index: 1; }
+  .hero-card { width: 320px; background: var(--white); border-radius: 24px; padding: 36px 32px; box-shadow: 0 20px 60px rgba(201,102,127,0.15), 0 4px 16px rgba(0,0,0,0.06); position: relative; }
+  .hero-card::before { content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px; border-radius: 26px; background: linear-gradient(135deg, var(--rose), var(--rose-pale)); z-index: -1; }
+  .stat-row { display: flex; justify-content: space-between; margin-bottom: 28px; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--rose-deep); line-height: 1; }
+  .stat-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey-mid); margin-top: 4px; }
+  .divider { height: 1px; background: var(--rose-pale); margin: 16px 0; }
+  .card-langs { display: flex; flex-direction: column; gap: 8px; }
+  .lang-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+  .lang-name { color: var(--grey-dark); font-weight: 500; }
+  .lang-level { color: var(--grey-mid); font-size: 0.7rem; }
+  .lang-dots { display: flex; gap: 3px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--grey-light); }
+  .dot.fill { background: var(--rose-deep); }
+
+  section { padding: 90px 48px; }
+  .section-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose-deep); margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--grey-dark); margin-bottom: 48px; line-height: 1.1; }
+  .section-title em { font-style: italic; color: var(--rose-deep); }
+
+  #sobre { background: var(--white); }
+  .sobre-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .sobre-text { font-size: 1.08rem; line-height: 1.85; color: var(--grey-mid); font-weight: 300; }
+  .sobre-text strong { color: var(--grey-dark); font-weight: 600; }
+  .sobre-highlight { margin-top: 32px; padding: 24px 28px; background: var(--rose-blush); border-left: 3px solid var(--rose-deep); border-radius: 0 12px 12px 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: var(--grey-dark); line-height: 1.6; }
+  .skills-panel { background: var(--grey-dark); border-radius: 24px; padding: 36px 32px; color: var(--white); }
+  .skills-panel h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; margin-bottom: 24px; color: var(--rose); }
+  .skill-item { margin-bottom: 18px; }
+  .skill-head { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.78rem; font-weight: 500; }
+  .skill-bar { height: 4px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+  .skill-fill { height: 100%; background: linear-gradient(90deg, var(--rose), var(--rose-deep)); border-radius: 999px; }
+
+  #experiencia { background: var(--grey-bg); }
+  .exp-grid { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; }
+  .exp-card { background: var(--white); border-radius: 20px; padding: 32px 36px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; transition: transform 0.25s, box-shadow 0.25s; border: 1px solid transparent; }
+  .exp-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(201,102,127,0.12); border-color: var(--rose-pale); }
+  .exp-card.featured { background: linear-gradient(135deg, var(--rose-blush) 0%, var(--white) 100%); border: 1px solid var(--rose); }
+  .exp-dot { width: 14px; height: 14px; background: var(--grey-light); border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .exp-dot.active { background: var(--rose-deep); box-shadow: 0 0 0 4px var(--rose-pale); }
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .exp-role { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--grey-dark); }
+  .exp-company { color: var(--rose-deep); font-weight: 600; }
+  .exp-date { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey-mid); white-space: nowrap; }
+  .exp-desc { font-size: 0.85rem; line-height: 1.7; color: var(--grey-mid); }
+  .exp-badge { display: inline-block; margin-top: 10px; padding: 4px 12px; background: var(--rose-pale); color: var(--rose-deep); border-radius: 999px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  #portafolio { background: var(--white); }
+  .port-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .port-card { border-radius: 20px; overflow: hidden; background: var(--rose-blush); transition: transform 0.3s; cursor: pointer; }
+  .port-card:hover { transform: scale(1.02); }
+  .port-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; background: linear-gradient(135deg, var(--rose-pale), var(--rose)); }
+  .port-info { padding: 20px; }
+  .port-cat { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rose-deep); margin-bottom: 6px; }
+  .port-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--grey-dark); }
+  .port-sub { font-size: 0.78rem; color: var(--grey-mid); margin-top: 4px; }
+
+  #servicios { background: var(--grey-dark); }
+  #servicios .section-label { color: var(--rose); }
+  #servicios .section-title { color: var(--white); }
+  .serv-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .serv-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 28px 20px; text-align: center; transition: background 0.25s, border-color 0.25s; }
+  .serv-card:hover { background: rgba(232,160,180,0.1); border-color: var(--rose); }
+  .serv-icon { font-size: 2rem; margin-bottom: 14px; }
+  .serv-name { font-size: 0.78rem; font-weight: 600; color: var(--white); letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; }
+
+  #marcas { background: var(--rose-blush); }
+  .marcas-list { max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .marca-pill { padding: 10px 22px; background: var(--white); border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--grey-dark); border: 1px solid var(--rose-pale); transition: all 0.25s; }
+  .marca-pill:hover { background: var(--rose-deep); color: var(--white); border-color: var(--rose-deep); transform: translateY(-2px); }
+
+  #contacto { background: linear-gradient(135deg, var(--rose-blush) 0%, var(--white) 100%); text-align: center; padding: 100px 48px; }
+  .contact-box { max-width: 580px; margin: 0 auto; }
+  .contact-links { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+  .contact-item { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 18px 32px; background: var(--white); border-radius: 999px; font-size: 0.88rem; font-weight: 500; color: var(--grey-dark); border: 1px solid var(--rose-pale); text-decoration: none; transition: all 0.25s; box-shadow: 0 2px 12px rgba(201,102,127,0.08); }
+  .contact-item:hover { background: var(--rose-deep); color: var(--white); border-color: var(--rose-deep); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,102,127,0.3); }
+  .contact-icon { font-size: 1.1rem; }
+
+  footer { background: var(--grey-dark); text-align: center; padding: 28px; font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+  footer span { color: var(--rose); }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Giovanna Di Giacomo</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre mí</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#portafolio">Portfolio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text fade-in">
+    <p class="hero-eyebrow">✦ Brand & Content Strategist</p>
+    <h1 class="hero-name">Giovanna<br><span>Di Giacomo</span></h1>
+    <p class="hero-title">HR Communications · IA & Storytelling · Social Media · +7 años de experiencia</p>
+    <div class="hero-tags">
+      <span class="tag">Nestlé — HR Intern</span>
+      <span class="tag">Content Strategy</span>
+      <span class="tag">Copywriting</span>
+      <span class="tag">SEO</span>
+      <span class="tag">IA Applied</span>
+    </div>
+    <a href="#contacto" class="hero-cta">Trabajemos juntas →</a>
+  </div>
+  <div class="hero-visual fade-in">
+    <div class="hero-card">
+      <div class="stat-row">
+        <div class="stat"><div class="stat-num">7+</div><div class="stat-label">Años exp.</div></div>
+        <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Marcas</div></div>
+        <div class="stat"><div class="stat-num">100K</div><div class="stat-label">Views</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="card-langs">
+        <div class="lang-row">
+          <span class="lang-name">Castellano</span>
+          <div class="lang-dots"><div class="dot fill"></div><div class="dot fill"></div><div class="dot fill"></div><div class="dot fill"></div><div class="dot fill"></div></div>
+          <span class="lang-level">Nativo</span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name">Inglés</span>
+          <div class="lang-dots"><div class="dot fill"></div><div class="dot fill"></div><div class="dot fill"></div><div class="dot fill"></div><div class="dot"></div></div>
+          <span class="lang-level">Profesional</span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name">Italiano</span>
+          <div class="lang-dots"><div class="dot fill"></div><div class="dot fill"></div><div class="dot fill"></div><div class="dot"></div><div class="dot"></div></div>
+          <span class="lang-level">B. Profesional</span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name">Catalán</span>
+          <div class="lang-dots"><div class="dot fill"></div><div class="dot fill"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+          <span class="lang-level">B. Limitado</span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name">Portugués</span>
+          <div class="lang-dots"><div class="dot fill"></div><div class="dot fill"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+          <span class="lang-level">B. Limitado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="sobre-grid fade-in">
+    <div>
+      <p class="section-label">✦ Sobre mí</p>
+      <h2 class="section-title">Creativa digital<br><em>con alma</em></h2>
+      <p class="sobre-text">
+        Hablo el idioma de los algoritmos <strong>y el corazón de las audiencias</strong>. Transformo datos en relatos y estrategias en conexiones auténticas. Con la IA como aliada y la creatividad como brújula, construyo puentes entre las marcas y las personas.
+        <br><br>
+        Estratega en Redes Sociales y Contenido Digital con más de <strong>7 años de experiencia</strong> en Marketing de Crecimiento, Storytelling y Contenido Viral. Especializada en potenciar marcas a través de estrategias basadas en datos, SEO y engagement.
+      </p>
+      <div class="sobre-highlight">"Lo que importa no es solo captar miradas,<br>sino conquistar emociones."</div>
+    </div>
+    <div class="skills-panel">
+      <h3>Hard Skills</h3>
+      <div class="skill-item"><div class="skill-head"><span>Redacción & Copywriting</span><span>97%</span></div><div class="skill-bar"><div class="skill-fill" style="width:97%"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span>Estrategia Redes Sociales</span><span>95%</span></div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span>SEO & Marketing Digital</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span>IA aplicada a Contenido</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span>Edición de Video</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span>Creación Audiovisual</span><span>82%</span></div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span>Streaming & Producción en Vivo</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-label">✦ Trayectoria</p>
+    <h2 class="section-title">Experiencia<br><em>profesional</em></h2>
+    <div class="exp-grid">
+      <div class="exp-card featured fade-in">
+        <div class="exp-dot active"></div>
+        <div class="exp-body">
+          <div class="exp-top">
+            <div><div class="exp-role">HR Communications & Content Intern</div><div class="exp-company">Nestlé</div></div>
+            <div class="exp-date">2025 — Actualidad</div>
+          </div>
+          <p class="exp-desc">Aplico los principios estratégicos y creativos del Máster en Publicidad para revolucionar la comunicación interna y eventos corporativos. Transformo mensajes en narrativas que conectan emocionalmente con el talento interno, involucrándome en creación de eventos, comunicaciones online, activaciones, relaciones públicas y prensa.</p>
+          <span class="exp-badge">✦ Actual</span>
+        </div>
+      </div>
+      <div class="exp-card fade-in">
+        <div class="exp-dot active"></div>
+        <div class="exp-body">
+          <div class="exp-top">
+            <div><div class="exp-role">Freelance Content Creator & Community Manager</div></div>
+            <div class="exp-date">2024 — 2025</div>
+          </div>
+          <p class="exp-desc">Estratega de contenidos y gestión integral de comunidad en TikTok. Crecimiento del 35% de seguidores en 6 meses, publicaciones que superaron las 100.000 visualizaciones y alta tasa de engagement.</p>
+        </div>
+      </div>
+      <div class="exp-card fade-in">
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-top">
+            <div><div class="exp-role">Freelance | Digital Journalism Instructor</div></div>
+            <div class="exp-date">2024 — 2025</div>
+          </div>
+          <p class="exp-desc">Tutorías en Comunicación y Periodismo Digital integrando storytelling, análisis de medios y redacción digital. 95% de satisfacción estudiantil conectando teoría y práctica en entornos remotos.</p>
+        </div>
+      </div>
+      <div class="exp-card fade-in">
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-top">
+            <div><div class="exp-role">Brand & Trade Marketing Manager Italia–España</div><div class="exp-company">Indexia Group</div></div>
+            <div class="exp-date">2019 — 2024</div>
+          </div>
+          <p class="exp-desc">Identificación de oportunidades de crecimiento y toma de decisiones en materiales, publicidad y comunicación. Team Leader en desarrollo de contenido para redes, blogs y medios digitales. Campañas para Radio Disney con enfoque creativo y emocional.</p>
+        </div>
+      </div>
+      <div class="exp-card fade-in">
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-top">
+            <div><div class="exp-role">Web Content Strategist / Mercadeo Electrónico</div></div>
+            <div class="exp-date">2018 — 2019</div>
+          </div>
+          <p class="exp-desc">Implementación de estrategias de Marketing Digital para mejorar la conversión de leads. Lideré un equipo remoto de más de 10 personas coordinando tareas y asegurando comunicación fluida.</p>
+        </div>
+      </div>
+      <div class="exp-card fade-in">
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-top">
+            <div><div class="exp-role">Locutor de Doblaje</div><div class="exp-company">Totoy Kids — Canal YouTube</div></div>
+            <div class="exp-date">2017 — 2018</div>
+          </div>
+          <p class="exp-desc">Traducción y adaptación cultural de contenidos del portugués al español para público infantil. Colaboré con Disney y Play-Doh, logrando crecimiento sostenido de visualizaciones en el mercado latinoamericano.</p>
+        </div>
+      </div>
+      <div class="exp-card fade-in">
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-top">
+            <div><div class="exp-role">Freelance Journalist</div><div class="exp-company">Ocean Drive Magazine & Inversiones y Negocios</div></div>
+            <div class="exp-date">2016 — 2019</div>
+          </div>
+          <p class="exp-desc">Creadora de artículos basados en tendencias digitales. Entrevistas a perfiles políticos, económicos y celebridades. Incrementé el reconocimiento digital de la marca y la interacción en redes sociales.</p>
+        </div>
+      </div>
+      <div class="exp-card fade-in">
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-top">
+            <div><div class="exp-role">Digital Marketing Coordinator</div><div class="exp-company">Web Studio</div></div>
+            <div class="exp-date">2016 — 2017</div>
+          </div>
+          <p class="exp-desc">Responsable de implementación de estrategias de Marketing Digital. Lideré un equipo remoto de más de 10 personas, gestioné cuentas de redes sociales manteniendo coherencia de marca.</p>
+        </div>
+      </div>
+      <div class="exp-card fade-in">
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-top">
+            <div><div class="exp-role">Digital Media Manager</div><div class="exp-company">Dubros International S.A.</div></div>
+            <div class="exp-date">2015 — 2016</div>
+          </div>
+          <p class="exp-desc">Coordinadora de estrategias de marketing digital, renovación de imagen corporativa y optimización SEO. Gestión de redes sociales, Google Ads y organización de eventos corporativos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portafolio">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-label">✦ Portfolio</p>
+    <h2 class="section-title">Proyectos<br><em>destacados</em></h2>
+    <div class="port-grid">
+      <div class="port-card fade-in"><div class="port-thumb">🎬</div><div class="port-info"><div class="port-cat">Doblaje YouTube</div><div class="port-name">TotoyKids Español</div><div class="port-sub">Disney · Play-Doh · Mercado Latinoamericano</div></div></div>
+      <div class="port-card fade-in"><div class="port-thumb">🎙️</div><div class="port-info"><div class="port-cat">Locución de Radio</div><div class="port-name">KitchenAid — Radio Disney</div><div class="port-sub">Cuña Radio 2018 · Radio Disney Panamá 101.3</div></div></div>
+      <div class="port-card fade-in"><div class="port-thumb">📰</div><div class="port-info"><div class="port-cat">Medios Impresos</div><div class="port-name">Ocean Drive & Inversiones</div><div class="port-sub">Artículos · Entrevistas · Tendencias digitales</div></div></div>
+      <div class="port-card fade-in"><div class="port-thumb">🌐</div><div class="port-info"><div class="port-cat">Diseño Web</div><div class="port-name">Sitios Web Diseñados</div><div class="port-sub">Cosmetics · Pronto Pizza · iMarketing Force</div></div></div>
+      <div class="port-card fade-in"><div class="port-thumb">📱</div><div class="port-info"><div class="port-cat">Social Media Manager</div><div class="port-name">+12 marcas gestionadas</div><div class="port-sub">Contenido creativo · Análisis · Gestión estratégica</div></div></div>
+      <div class="port-card fade-in"><div class="port-thumb">✍️</div><div class="port-info"><div class="port-cat">Blog Personal</div><div class="port-name">Calladita Te Limitas</div><div class="port-sub">Crecimiento Personal · Inteligencia Emocional</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div style="max-width:1100px;margin:0 auto;text-align:center;">
+    <p class="section-label">✦ Lo que ofrezco</p>
+    <h2 class="section-title">Mis<br><em>servicios</em></h2>
+    <div class="serv-grid fade-in">
+      <div class="serv-card"><div class="serv-icon">🔍</div><div class="serv-name">Posicionamiento Web / SEO</div></div>
+      <div class="serv-card"><div class="serv-icon">📲</div><div class="serv-name">Gestión de Redes Sociales</div></div>
+      <div class="serv-card"><div class="serv-icon">✍️</div><div class="serv-name">Creación de Contenido</div></div>
+      <div class="serv-card"><div class="serv-icon">💻</div><div class="serv-name">Diseño Web</div></div>
+      <div class="serv-card"><div class="serv-icon">🎙️</div><div class="serv-name">Voice Over</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="marcas">
+  <div style="max-width:1100px;margin:0 auto;text-align:center;">
+    <p class="section-label">✦ Con quién he trabajado</p>
+    <h2 class="section-title">Marcas<br><em>destacadas</em></h2>
+    <div class="marcas-list fade-in">
+      <div class="marca-pill">Nestlé</div><div class="marca-pill">Indexia Group</div><div class="marca-pill">Disney</div>
+      <div class="marca-pill">Play-Doh</div><div class="marca-pill">Radio Disney</div><div class="marca-pill">KitchenAid</div>
+      <div class="marca-pill">Ocean Drive</div><div class="marca-pill">Sanborns</div><div class="marca-pill">Laboratorios Zepol</div>
+      <div class="marca-pill">Continental Hotel & Casino</div><div class="marca-pill">Pronto Pizza</div>
+      <div class="marca-pill">Workspace Business Center</div><div class="marca-pill">1stmo Brewing Co.</div>
+      <div class="marca-pill">Ocean Sun Casino</div><div class="marca-pill">Battery Giant</div><div class="marca-pill">Viajes Anita</div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="contact-box fade-in">
+    <p class="section-label" style="text-align:center;">✦ Contacto</p>
+    <h2 class="section-title" style="text-align:center;">Trabajemos<br><em>juntas</em></h2>
+    <div class="contact-links">
+      <a href="tel:+34666022746" class="contact-item"><span class="contact-icon">📞</span>(+34) 666 022 746</a>
+      <a href="mailto:giovadigiacomo.m@gmail.com" class="contact-item"><span class="contact-icon">✉️</span>giovadigiacomo.m@gmail.com</a>
+      <a href="#" class="contact-item"><span class="contact-icon">📍</span>Barcelona, España</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span>Giovanna Di Giacomo</span> · Brand & Content Strategist</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
